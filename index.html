@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Barang Berdaya</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./css/style.css">
+</head>
+<body class="auth">
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#beranda"><i>♻</i>Barang Berdaya</a>
+    <nav class="menu" id="menu">
+      <a href="#beranda" data-nav="beranda" data-role="user">Beranda</a>
+      <a href="#katalog" data-nav="katalog" data-role="user">Katalog</a>
+      <a href="#donasi" data-nav="donasi" data-role="user">Donasikan Barang</a>
+      <a href="#ajukan" data-nav="ajukan" data-role="user">Ajukan Barang</a>
+      <a href="#pengajuan" data-nav="pengajuan" data-role="user">Pengajuan Saya</a>
+      <a href="#tentang" data-nav="tentang" data-role="user">Tentang Kami</a>
+      <a href="#profil" data-nav="profil" data-role="user">Profil</a>
+      <a href="#admin" data-nav="admin" data-role="admin">Dashboard Admin</a>
+      <span class="who" id="who"></span>
+      <button class="btn ghost sm" data-logout>Logout</button>
+    </nav>
+    <button class="burger" id="burger" aria-label="Buka menu">☰</button>
+  </div>
+</header>
+
+<main>
+<!-- LOGIN -->
+<div class="page" id="p-login">
+  <div class="login">
+    <div class="login-card" id="l-card">
+      <div class="logo" style="justify-content:center;margin-bottom:18px"><i>♻</i>Barang Berdaya</div>
+      <h2 id="l-title" style="text-align:center">Selamat Datang Kembali</h2>
+      <p id="l-desc" class="muted" style="text-align:center;margin-bottom:22px">Masuk untuk mengelola atau mengajukan barang di platform Barang Berdaya.</p>
+      <div class="lerr" id="l-err">Username atau password salah.</div>
+      <form id="f-login" class="auth-view show" novalidate>
+        <div class="field"><label for="l-user">Username</label><input id="l-user" autocomplete="username"></div>
+        <div class="field"><label for="l-pass">Password</label><div class="pw"><input id="l-pass" type="password" autocomplete="current-password"><button type="button" id="l-toggle">Tampilkan</button></div></div>
+        <button class="btn lg" type="submit" id="btn-login" style="width:100%"><span class="spin"></span><span>Login</span></button>
+      </form>
+      <p class="switch" id="l-switch">Belum punya akun? <button type="button" class="link-btn" id="btn-to-daftar">Daftar sekarang</button></p>
+      <form id="f-daftar" class="auth-view" novalidate>
+        <div class="field" data-f="nama"><label for="r-nama">Nama lengkap</label><input id="r-nama" name="nama" placeholder="Contoh: Budi Santoso" autocomplete="name"><small class="error" data-err="nama"></small></div>
+        <div class="field" data-f="username"><label for="r-user">Username</label><input id="r-user" name="username" placeholder="4–20 karakter, huruf, angka, titik, atau _" autocomplete="username"><small class="error" data-err="username"></small></div>
+        <div class="field" data-f="password"><label for="r-pass">Password</label><div class="pw"><input id="r-pass" name="password" type="password" placeholder="Minimal 3 karakter" autocomplete="new-password"><button type="button" data-pwtoggle="r-pass">Tampilkan</button></div><small class="error" data-err="password"></small></div>
+        <div class="field" data-f="konfirmasi"><label for="r-konf">Ulangi password</label><input id="r-konf" name="konfirmasi" type="password" placeholder="Ketik ulang password" autocomplete="new-password"><small class="error" data-err="konfirmasi"></small></div>
+        <button class="btn lg" type="submit" id="btn-daftar" style="width:100%"><span class="spin"></span><span>Buat Akun</span></button>
+      </form>
+      <p class="switch" id="d-switch" style="display:none">Sudah punya akun? <button type="button" class="link-btn" id="btn-to-login">Masuk</button></p>
+    </div>
+  </div>
+</div>
+
+<!-- BERANDA -->
+<div class="page" id="p-beranda">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="tag">Platform berbagi barang layak pakai</p>
+        <h1>Barang Tak Terpakai, Bisa Jadi Berarti.</h1>
+        <p class="lead">Barang Berdaya mempertemukan orang yang memiliki barang layak pakai dengan orang yang membutuhkannya. Gratis, tanpa transaksi, dan serah terima dilakukan langsung antara pemberi dan penerima.</p>
+        <div class="hero-actions">
+          <a class="btn lg" href="#katalog">Temukan Barang</a>
+          <a class="btn lg ghost" href="#donasi">Donasikan Barang</a>
+        </div>
+      </div>
+      <div class="illus" aria-hidden="true">
+        <div class="circle"></div>
+        <div class="bubble">👕</div>
+        <div class="bubble">📚</div>
+        <div class="bubble">🎒</div>
+        <div class="bubble">🍳</div>
+      </div>
+    </div>
+  </section>
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="stats" id="home-stats">
+        <div class="stat-box reveal"><b data-count="0">0</b><span>Barang tersedia</span></div>
+        <div class="stat-box reveal"><b data-count="0">0</b><span>Barang berhasil disalurkan</span></div>
+        <div class="stat-box reveal"><b data-count="0">0</b><span>Pengguna yang berpartisipasi</span></div>
+      </div>
+      <p class="note">Angka di atas berasal dari data prototype di perangkat ini, bukan data penyaluran nyata.</p>
+    </div>
+  </section>
+  <section style="padding-top:8px">
+    <div class="wrap">
+      <div class="sec-head"><div><h2>Barang Terbaru</h2><p class="muted" style="margin:0">Barang yang sudah disetujui admin.</p></div><a class="btn ghost sm" href="#katalog">Lihat semua</a></div>
+      <div class="grid" id="home-latest"></div>
+    </div>
+  </section>
+</div>
+
+<!-- KATALOG -->
+<div class="page" id="p-katalog">
+  <section>
+    <div class="wrap">
+      <div class="sec-head"><div><h2>Katalog Barang</h2><p class="muted" style="margin:0">Barang gratis yang tersedia untuk diajukan.</p></div></div>
+      <div class="toolbar">
+        <div class="search"><input id="q" class="catfilter" type="search" placeholder="Cari nama atau deskripsi barang…" aria-label="Cari barang"></div>
+        <select id="fk" class="catfilter" aria-label="Filter kategori"></select>
+        <select id="fl" class="catfilter" aria-label="Filter lokasi"></select>
+        <select id="fc" class="catfilter" aria-label="Filter kondisi"></select>
+      </div>
+      <div class="grid" id="grid"></div>
+    </div>
+  </section>
+</div>
+
+<!-- DONASI -->
+<div class="page" id="p-donasi">
+  <section>
+    <div class="wrap form-wrap">
+      <h2>Donasikan Barang</h2>
+      <p class="muted">Isi formulir berikut. Barang akan ditinjau admin sebelum tampil di katalog.</p>
+      <div class="panel">
+        <form id="f-donasi" novalidate>
+          <div class="field" data-f="nama"><label for="d-nama">Nama barang</label><input id="d-nama" name="nama" placeholder="Contoh: Kemeja kerja size M"><small class="error" data-err="nama"></small></div>
+          <div class="row2">
+            <div class="field" data-f="kategori"><label for="d-kat">Kategori</label><select id="d-kat" name="kategori"></select><small class="error" data-err="kategori"></small></div>
+            <div class="field" data-f="kondisi"><label for="d-kon">Kondisi barang</label><select id="d-kon" name="kondisi"></select><small class="error" data-err="kondisi"></small></div>
+          </div>
+          <div class="field" data-f="deskripsi"><label for="d-desk">Deskripsi</label><textarea id="d-desk" name="deskripsi" placeholder="Jelaskan kondisi, ukuran, atau kelengkapan barang."></textarea><small class="error" data-err="deskripsi"></small></div>
+          <div class="field"><label for="d-foto">Foto barang (opsional, maks. 3 MB)</label><input id="d-foto" name="foto" type="file" accept="image/*"><small class="error" data-err="foto"></small>
+            <img id="d-prev" alt="" style="display:none;margin-top:8px;max-height:180px;border-radius:12px;border:1px solid var(--line)"></div>
+          <div class="row2">
+            <div class="field" data-f="lokasi"><label for="d-lok">Lokasi umum</label><select id="d-lok" name="lokasi"></select><small class="error" data-err="lokasi"></small></div>
+            <div class="field" data-f="pemberi"><label for="d-pem">Nama pemberi</label><input id="d-pem" name="pemberi" placeholder="Nama panggilan"><small class="error" data-err="pemberi"></small></div>
+          </div>
+          <div class="field" data-f="wa"><label for="d-wa">Nomor WhatsApp</label><input id="d-wa" name="wa" type="tel" placeholder="081234567890"><small class="error" data-err="wa"></small></div>
+          <button class="btn lg" type="submit" id="btn-donasi"><span class="spin"></span><span>Kirim Donasi</span></button>
+        </form>
+        <div class="success" id="ok-donasi"><strong>Pengajuan terkirim.</strong><br>Barang Anda sedang menunggu moderasi admin. Status dapat dilihat di katalog setelah disetujui.</div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- AJUKAN -->
+<div class="page" id="p-ajukan">
+  <section>
+    <div class="wrap form-wrap">
+      <h2>Ajukan Permintaan Barang</h2>
+      <p class="muted">Ceritakan kebutuhan Anda secara singkat. Data yang diminta hanya yang diperlukan untuk proses serah terima.</p>
+      <div class="panel">
+        <form id="f-ajukan" novalidate>
+          <input type="hidden" name="itemId" id="a-item">
+          <div class="pick" id="a-pick"></div>
+          <div class="row2">
+            <div class="field" data-f="nama"><label for="a-nama">Nama lengkap</label><input id="a-nama" name="nama"><small class="error" data-err="nama"></small></div>
+            <div class="field" data-f="wa"><label for="a-wa">Nomor WhatsApp</label><input id="a-wa" name="wa" type="tel" placeholder="081234567890"><small class="error" data-err="wa"></small></div>
+          </div>
+          <div class="row2">
+            <div class="field" data-f="lokasi"><label for="a-lok">Lokasi umum</label><select id="a-lok" name="lokasi"></select><small class="error" data-err="lokasi"></small></div>
+            <div class="field" data-f="barang"><label for="a-barang">Barang yang diajukan</label><input id="a-barang" name="barang" placeholder="Contoh: Tas sekolah"><small class="error" data-err="barang"></small></div>
+          </div>
+          <div class="field" data-f="alasan"><label for="a-alasan">Alasan membutuhkan barang</label><textarea id="a-alasan" name="alasan"></textarea><small class="error" data-err="alasan"></small></div>
+          <div class="field" data-f="penggunaan"><label for="a-guna">Penjelasan singkat penggunaan barang</label><textarea id="a-guna" name="penggunaan" style="min-height:70px"></textarea><small class="error" data-err="penggunaan"></small></div>
+          <div class="field" data-f="riwayat"><label for="a-riw">Riwayat penerimaan bantuan sebelumnya</label>
+            <select id="a-riw" name="riwayat"><option value="">Pilih…</option><option>Belum pernah</option><option>Pernah, dalam 6 bulan terakhir</option><option>Pernah, lebih dari 6 bulan lalu</option></select><small class="error" data-err="riwayat"></small></div>
+          <div class="field" data-f="metode"><label>Metode serah terima</label>
+            <div class="radios">
+              <label><input type="radio" name="metode" value="Mengambil di lokasi pemberi"> Mengambil di lokasi pemberi</label>
+              <label><input type="radio" name="metode" value="Bertemu di lokasi umum yang disepakati"> Bertemu di lokasi umum</label>
+            </div><small class="error" data-err="metode"></small></div>
+          <button class="btn lg" type="submit" id="btn-ajukan"><span class="spin"></span><span>Kirim Pengajuan</span></button>
+        </form>
+        <div class="success" id="ok-ajukan"><strong>Pengajuan terkirim.</strong><br>Pengajuan Anda sedang menunggu tinjauan admin. Gunakan nomor WhatsApp untuk mengecek statusnya di bawah.</div>
+        <div class="check-box">
+          <h3>Cek status pengajuan</h3>
+          <div class="row2" style="align-items:end"><div class="field" style="margin:0"><label for="cek-wa">Nomor WhatsApp</label><input id="cek-wa" type="tel" placeholder="081234567890"></div><button class="btn ghost" id="btn-cek" style="height:42px">Cek Status</button></div>
+          <div class="results" id="cek-hasil"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- PENGAJUAN SAYA -->
+<div class="page" id="p-pengajuan"><section><div class="wrap form-wrap">
+  <h2>Pengajuan Saya</h2><p class="muted">Pantau status donasi dan permintaan barang Anda.</p>
+  <div class="panel" style="margin-bottom:20px"><h3>Donasi saya</h3><div class="results" id="my-don"></div></div>
+  <div class="panel"><h3>Permintaan barang saya</h3><div class="results" id="my-req"></div></div>
+</div></section></div>
+
+<!-- PROFIL -->
+<div class="page" id="p-profil"><section><div class="wrap form-wrap">
+  <h2>Profil Saya</h2><p class="muted">Kelola informasi sederhana akun Anda.</p>
+  <div class="panel">
+    <form id="f-profil" novalidate>
+      <div class="field"><label for="pf-user">Username</label><input id="pf-user" disabled></div>
+      <div class="field" data-f="nama"><label for="pf-nama">Nama tampilan</label><input id="pf-nama" name="nama"><small class="error" data-err="nama"></small></div>
+      <div class="field" data-f="wa"><label for="pf-wa">Nomor WhatsApp</label><input id="pf-wa" name="wa" type="tel"><small class="error" data-err="wa"></small></div>
+      <div class="field"><label for="pf-role">Role</label><input id="pf-role" disabled></div>
+      <button class="btn" type="submit">Simpan Profil</button>
+    </form>
+  </div>
+</div></section></div>
+
+<!-- TENTANG -->
+<div class="page" id="p-tentang">
+  <section>
+    <div class="wrap about-block">
+      <h2>Tentang Barang Berdaya</h2>
+      <p class="lead">Barang Berdaya adalah platform inovasi sosial untuk berbagi barang yang masih layak digunakan.</p>
+      <h2>Latar Belakang</h2>
+      <p>Banyak rumah tangga menyimpan pakaian, buku, peralatan, atau perlengkapan sekolah yang sebenarnya masih baik, tetapi tidak lagi dipakai. Di sisi lain, ada keluarga yang membutuhkan barang serupa namun kesulitan mendapatkannya. Barang Berdaya hadir untuk menjembatani keduanya.</p>
+      <h2>Tujuan Platform</h2>
+      <p>Memperpanjang umur barang, mengurangi limbah rumah tangga, dan membantu kebutuhan dasar sehari-hari secara gratis dan bermartabat.</p>
+      <h2>Cara Kerja</h2>
+      <ol class="steps">
+        <li>Pemberi mengisi formulir donasi dan mengunggah informasi barang.</li>
+        <li>Admin meninjau kelayakan barang dan informasi yang masuk.</li>
+        <li>Barang yang disetujui tampil di katalog.</li>
+        <li>Penerima mengajukan permintaan dengan alasan yang jelas.</li>
+        <li>Pemberi dan penerima sepakat untuk serah terima secara langsung.</li>
+        <li>Status diperbarui menjadi berhasil disalurkan.</li>
+      </ol>
+      <h2>Ketentuan</h2>
+      <p>Barang Berdaya bukan marketplace. Tidak ada jual beli, pembayaran, komisi, atau layanan kurir. Seluruh serah terima dilakukan langsung atas kesepakatan bersama.</p>
+      <p class="note">Ini adalah prototype. Data disimpan di perangkat Anda dan belum terhubung ke server.</p>
+    </div>
+  </section>
+</div>
+
+<!-- ADMIN -->
+<div class="page" id="p-admin"><div class="adm"><aside class="side">
+        <button data-tab="dash" class="on">Dashboard</button>
+        <button data-tab="barang">Moderasi Barang</button>
+        <button data-tab="pengajuan">Pengajuan Penerima</button>
+        <button data-tab="data">Data Barang</button>
+        <button data-tab="riwayat">Riwayat Penyaluran</button>
+        <div class="sep"></div>
+        <button data-logout>Logout</button>
+      </aside><div class="adm-main">
+  <section>
+    <div class="wrap">
+      <div class="sec-head"><div><h2>Dashboard Admin</h2><p class="muted" style="margin:0">Moderasi barang dan pengajuan penerima.</p></div><button class="btn ghost sm danger" id="btn-reset" style="color:var(--danger)">Reset data contoh</button></div>
+      <div class="banner">Ini hanya simulasi moderasi pada prototype. Belum ada autentikasi admin atau keamanan server.</div>
+      <div class="admin-stats" id="admin-stats"></div>
+      <div id="admin-body"></div>
+    </div>
+  </section></div></div></div>
+</main>
+
+<footer>
+  <div class="wrap">© Barang Berdaya · Prototype berbagi barang layak pakai. Serah terima dilakukan langsung antara pemberi dan penerima.</div>
+</footer>
+
+<div class="overlay" id="modal"><div class="modal-box" role="dialog" aria-modal="true"></div></div>
+<div id="toasts" aria-live="polite"></div>
+
+<script src="./js/app.js"></script>
+</body>
+</html>
